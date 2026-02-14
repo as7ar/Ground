@@ -11,6 +11,7 @@ import kr.astar.ground.utils.toComponent
 import kr.astar.ground.utils.translatable
 import net.kyori.adventure.text.event.ClickEvent
 import org.bukkit.Bukkit
+import org.bukkit.Material
 import org.bukkit.entity.Player
 
 class GNDHandler {
@@ -119,7 +120,7 @@ class GNDHandler {
     fun handleSetting(sender: Player, type: SettingType, value: String? = null) {
         if (type == SettingType.PURCHASE_ITEM) {
             val item = sender.inventory.itemInMainHand
-            if (item.isEmpty) {
+            if (item.type==Material.AIR) {
                 sender.sendMessage("error.item.mainhand.required".translatable(), true)
                 return
             }

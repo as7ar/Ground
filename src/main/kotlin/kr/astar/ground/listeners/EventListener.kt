@@ -5,6 +5,7 @@ import com.sk89q.worldguard.WorldGuard
 import kr.astar.ground.events.PlayerChangeRegionEvent
 import kr.astar.ground.events.PlayerRegionEnterEvent
 import kr.astar.ground.events.PlayerRegionLeaveEvent
+import org.bukkit.Bukkit
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
 import org.bukkit.event.player.PlayerMoveEvent
@@ -21,9 +22,9 @@ class EventListener: Listener {
     )
     fun PlayerMoveEvent.onMove() {
         if (
-            from.blockX == to.blockX
-            && from.blockY == to.blockY
-            && from.blockZ == to.blockZ
+            from.blockX == to?.blockX
+            && from.blockY == to?.blockY
+            && from.blockZ == to?.blockZ
         ) return
 
         val world = BukkitAdapter.adapt(player.world)
@@ -36,7 +37,7 @@ class EventListener: Listener {
         if (currentRegion==lastRegion) return
 
         val changeEvent = PlayerChangeRegionEvent(lastRegion, currentRegion, player)
-        changeEvent.callEvent()
+        Bukkit.getPluginManager().callEvent(changeEvent)
         playerRegions[player.uniqueId] = currentRegion
         isCancelled = changeEvent.isCancelled
     }
@@ -49,13 +50,13 @@ class EventListener: Listener {
 
         if (pastRegion!=null) {
             val event= PlayerRegionLeaveEvent(player, pastRegion)
-            event.callEvent()
+            Bukkit.getPluginManager().callEvent(event)
             isCancelled= event.isCancelled
         }
 
         if (newRegion!=null) {
             val event= PlayerRegionEnterEvent(player, newRegion)
-            event.callEvent()
+            Bukkit.getPluginManager().callEvent(event)
             isCancelled= event.isCancelled
         }
     }

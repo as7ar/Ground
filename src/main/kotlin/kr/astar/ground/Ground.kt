@@ -9,6 +9,7 @@ import kr.astar.ground.manager.GroundManager
 import kr.astar.ground.utils.Debugger.debug
 import kr.astar.ground.utils.GNDLogger
 import kr.astar.ground.utils.Utils.bannerGenerator
+import kr.astar.ground.utils.toLegacyString
 import kr.astar.ground.utils.toMiniMessage
 import net.kyori.adventure.key.Key
 import net.kyori.adventure.text.Component
@@ -83,12 +84,12 @@ class Ground : JavaPlugin() {
 
         val banner = bannerGenerator(
             art,
-            version = pluginMeta.version,
-            author = pluginMeta.authors.joinToString(", ")
+            version = "1.1",
+            author = "ASTAR"
         )
 
         banner.forEach { server.consoleSender.sendMessage(
-            "<gradient:#B8DB80:#C9B59C>${it}</gradient>".toMiniMessage()
+            "<gradient:#B8DB80:#C9B59C>${it}</gradient>".toMiniMessage().toLegacyString()
         ) }
     }
 

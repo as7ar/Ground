@@ -1,6 +1,7 @@
 package kr.astar.ground.commands
 
 import org.bukkit.Bukkit
+import org.bukkit.command.CommandMap
 import org.bukkit.command.CommandSender
 import org.bukkit.command.defaults.BukkitCommand
 
@@ -28,7 +29,11 @@ abstract class ClassicCommand(
 
     fun register() {
         try {
-            Bukkit.getServer().commandMap.register(name, this)
+            val server = Bukkit.getServer()
+            val field = server.javaClass.getDeclaredField("commandMap")
+            field.isAccessible = true
+            val commandMap = field.get(server) as CommandMap
+            commandMap.register(name, this)
         } catch (e: Exception) {
             e.printStackTrace()
         }

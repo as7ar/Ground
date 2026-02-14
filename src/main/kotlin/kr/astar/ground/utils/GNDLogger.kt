@@ -33,6 +33,6 @@ class GNDLogger {
     fun bug(message: Component) = send("red", message)
 
     private fun send(color: String, message: Component) {
-        Bukkit.getConsoleSender().sendMessage(format(color, message))
+        Bukkit.getConsoleSender().sendMessage(format(color, message).toLegacyString())
     }
 }

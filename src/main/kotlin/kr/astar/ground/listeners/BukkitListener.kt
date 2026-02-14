@@ -9,25 +9,20 @@ import kr.astar.ground.utils.Utils.getProtectedRegion
 import kr.astar.ground.utils.Utils.getRegion
 import kr.astar.ground.utils.sendMessage
 import kr.astar.ground.utils.toComponent
+import kr.astar.ground.utils.toLegacyString
 import kr.astar.ground.utils.translatable
 import net.kyori.adventure.title.Title
 import org.bukkit.event.EventHandler
 import org.bukkit.event.Listener
+import org.bukkit.event.block.Action
 import org.bukkit.event.player.PlayerInteractEvent
-import org.bukkit.event.player.PlayerMoveEvent
 
 class BukkitListener: Listener {
     private val plugin = Ground.plugin
 
-    @Deprecated("Function for TEST")
-//    @EventHandler
-    fun PlayerMoveEvent.테스트() {
-        player.sendActionBar(player.getRegion().toComponent())
-    }
-
     @EventHandler
     fun PlayerInteractEvent.onInteraction() {
-        if (!action.isRightClick) return
+        if (action != Action.RIGHT_CLICK_AIR) return
         if (!player.hasPermission("astar.ground.purchase")) return
         val groundManager= Ground.groundManager
 
@@ -88,11 +83,13 @@ class BukkitListener: Listener {
             val groundManager = Ground.groundManager
             val ground = groundManager.getGround(region)
             val welcomeMsg= groundManager.getWelcomeContent(ground.owner)
-            player.showTitle(Title.title("".toComponent(), "content.ground.join".translatable(
+            /*player.showTitle(Title.title("".toComponent(), "content.ground.join".translatable(
                 "&a${plugin.server.getOfflinePlayer(ground.owner).name}".toComponent()
-            ))
-            )
-            player.sendActionBar(welcomeMsg.toComponent())
+            )))*/
+            player.sendTitle(welcomeMsg.toComponent().toLegacyString(), "content.ground.join".translatable(
+                "&a${plugin.server.getOfflinePlayer(ground.owner).name}".toComponent()
+            ).toLegacyString(), 0, 1, 0)
+//            player.sendActionBar(welcomeMsg.toComponent())
         } catch (_: GroundNotFound) {}
     }
 
@@ -101,10 +98,12 @@ class BukkitListener: Listener {
         try {
             val groundManager = Ground.groundManager
             val ground = groundManager.getGround(region)
-            player.showTitle(Title.title("".toComponent(), "content.ground.leave".translatable(
+            /*player.showTitle(Title.title("".toComponent(), "content.ground.leave".translatable(
                 "&a${plugin.server.getOfflinePlayer(ground.owner).name}".toComponent()
-            ))
-            )
+            )))*/
+            player.sendTitle("", "content.ground.leave".translatable(
+                "&a${plugin.server.getOfflinePlayer(ground.owner).name}".toComponent()
+            ).toLegacyString(), 0, 1, 0)
         } catch (_: GroundNotFound) {}
     }
 }

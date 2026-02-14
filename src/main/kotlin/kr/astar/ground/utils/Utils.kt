@@ -127,6 +127,15 @@ object Utils {
 }
 
 fun Player.sendMessage(component: Component, bool: Boolean=true) {
-    if (bool) this.sendMessage(MiniMessage.miniMessage().deserialize(prefix).append(component))
-    else this.sendMessage(component)
+    if (bool) this.sendMessage(MiniMessage.miniMessage().deserialize(prefix).append(component).toLegacyString())
+    else this.sendMessage(component.toLegacyString())
+}
+
+private val plugin= Ground.plugin
+fun runTask(units: ()-> Unit) {
+    Bukkit.getScheduler().runTask(plugin, units)
+}
+
+fun asyncTaskRun(units: () -> Unit) {
+    Bukkit.getScheduler().runTaskAsynchronously(plugin, units)
 }

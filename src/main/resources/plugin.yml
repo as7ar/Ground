@@ -1,14 +1,12 @@
 name: Ground
 version: ${version}
 main: kr.astar.ground.Ground
-loader: kr.astar.ground.GroundLoader
 api-version: '1.21'
 authors: [ AS7AR ]
 website: https://grassproject.github.io
-dependencies:
-  server:
-    WorldGuard:
-      required: true
+depend: [WorldGuard]
+libraries:
+  - org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.21
 
 permissions:
   astar.ground.*:

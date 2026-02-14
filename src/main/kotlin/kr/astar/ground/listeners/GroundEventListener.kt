@@ -1,9 +1,5 @@
 package kr.astar.ground.listeners
 
-import io.papermc.paper.event.player.PlayerChangeBeaconEffectEvent
-import io.papermc.paper.event.player.PlayerItemFrameChangeEvent
-import io.papermc.paper.event.player.PlayerPickItemEvent
-import io.papermc.paper.event.player.PlayerPurchaseEvent
 import kr.astar.ground.Ground
 import kr.astar.ground.utils.Utils.getRegion
 import org.bukkit.Location
@@ -33,7 +29,8 @@ class GroundEventListener : Listener {
 
     @EventHandler
     fun PlayerInteractEvent.onInteraction() {
-        isCancelled = !hasAccess(player, interactionPoint)
+//        isCancelled = !hasAccess(player, interactionPoint)
+        isCancelled = !hasAccess(player, this.clickedBlock?.location)
     }
 
     @EventHandler
@@ -41,10 +38,10 @@ class GroundEventListener : Listener {
         isCancelled = cancel(player)
     }
 
-    @EventHandler
+   /* @EventHandler
     fun PlayerPickItemEvent.onPickup() {
         isCancelled = cancel(player)
-    }
+    }*/
 
     @EventHandler
     fun PlayerBedEnterEvent.onEnter() {
@@ -60,7 +57,7 @@ class GroundEventListener : Listener {
     fun PlayerBucketEmptyEvent.onEmpty() {
         isCancelled = !hasAccess(player, this.blockClicked.location)
     }
-
+/*
     @EventHandler
     fun PlayerItemFrameChangeEvent.onChange() {
         isCancelled = !hasAccess(player, this.itemFrame.location)
@@ -69,7 +66,7 @@ class GroundEventListener : Listener {
     @EventHandler
     fun PlayerChangeBeaconEffectEvent.onChange() {
         isCancelled = !hasAccess(player, this.beacon.location)
-    }
+    }*/
 
     @EventHandler
     fun PlayerArmorStandManipulateEvent.onManipulate() {
@@ -81,8 +78,8 @@ class GroundEventListener : Listener {
         isCancelled = cancel(player)
     }
 
-    @EventHandler
-    fun PlayerPurchaseEvent.onPurchase() {
-        isCancelled = cancel(player)
-    }
+//    @EventHandler
+//    fun PlayerPurchaseEvent.onPurchase() {
+//        isCancelled = cancel(player)
+//    }
 }

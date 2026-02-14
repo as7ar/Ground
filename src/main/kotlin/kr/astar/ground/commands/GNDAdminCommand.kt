@@ -3,6 +3,7 @@ package kr.astar.ground.commands
 import kr.astar.ground.Ground
 import kr.astar.ground.commands.handler.GNDHandler
 import kr.astar.ground.enums.SettingType
+import kr.astar.ground.utils.sendMessage
 import net.kyori.adventure.text.Component
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
